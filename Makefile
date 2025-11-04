@@ -15,6 +15,8 @@ GOMOD=$(GOCMD) mod
 
 # Build flags
 GO_ENV := CGO_ENABLED=1 GOOS=linux GOPROXY="https://goproxy.cn,direct"
+# GO_ENV := CGO_ENABLED=1 GOOS=linux CC="zig cc" CXX="zig cc"  GOPROXY="https://goproxy.cn,direct"
+# GO_ENV := CGO_ENABLED=1 GOOS=linux CC="zig cc -target x86_64-linux-gnu.2.17" CXX="zig c++ -target x86_64-linux-gnu.2.17"  GOPROXY="https://goproxy.cn,direct"
 LDFLAGS=-ldflags "-s -w"
 
 .PHONY: all build clean test deps main help dev-cli run-server run-client-example dev-server arm64 install
